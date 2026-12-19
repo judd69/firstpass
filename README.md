@@ -14,8 +14,11 @@ A satellite pass is a few minutes of contact between a spacecraft and a ground s
 | Geometry baseline (max altitude only) | 0.353 | 0.419 | 0.730 | 0.268 |
 | **FIRSTPASS ML** | **0.931** | **0.863** | **0.316** | **0.103** |
 | Ablation: no station location | 0.892 | 0.863 | 0.363 | 0.114 |
+| Website demo model (no time-of-day) | 0.857 | 0.788 | 0.474 | 0.154 |
 
-Honest caveats: balanced fetch (not the network base rate), one snapshot in time, recent passes only, station concentration is high. The signal is real but early — see [BENCHMARK.md](BENCHMARK.md) for rules and [docs/data-dictionary.md](docs/data-dictionary.md) for fields. Full numbers: [results/results.json](results/results.json).
+**Try it in the browser:** https://judd69.github.io/firstpass/#predictor — describe a pass (altitude, duration, mode, frequency, station) and get a probability with the strongest factors explained. It runs entirely client-side using the exported weights in [results/web-model.json](results/web-model.json), with time-of-day features removed: they may partly reflect snapshot sampling rather than physics, which is why the demo scores 0.857 AUC instead of 0.931. Sample buttons load four real passes, including one at 89° that failed and one at 7° that succeeded.
+
+Honest caveats: balanced fetch (not the network base rate), one snapshot in time, recent passes only, station concentration is high, and time-of-day features in the full model need a time-split check in v0.2 before the 0.931 is trusted at face value. The signal is real but early — see [BENCHMARK.md](BENCHMARK.md) for rules and [docs/data-dictionary.md](docs/data-dictionary.md) for fields. Full numbers: [results/results.json](results/results.json).
 
 ## Quickstart (zero dependencies, Python ≥ 3.10)
 

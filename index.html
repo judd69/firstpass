@@ -12,13 +12,13 @@ nav a{text-decoration:none;border-bottom:1px solid transparent}nav a:hover{borde
 .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:4vw;position:relative}
 #sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
 .hero>*{position:relative;z-index:2}
-h1{font-size:clamp(3.2rem,11vw,10rem);line-height:.92;font-weight:400;letter-spacing:-.02em}
+h1{font-size:clamp(3.2rem,11vw,10rem);line-height:1.04;font-weight:400;letter-spacing:-.02em}
 h1 em{color:var(--accent);font-style:italic}
-.mask{display:block;overflow:hidden}.mask span{display:block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}.mask span{display:block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
 .mask:nth-child(2) span{animation-delay:.12s}.mask:nth-child(3) span{animation-delay:.24s}
 @keyframes rise{from{transform:translateY(110%)}to{transform:none}}
 .sub{max-width:34rem;font-size:1.15rem;line-height:1.55;margin-top:2rem}
-.cta{display:inline-block;margin-top:2.2rem;padding:1rem 1.6rem;border:1px solid var(--paper);border-radius:999px;text-decoration:none;transition:background .3s,color .3s}
+.cta{display:inline-block;align-self:flex-start;margin-top:2.2rem;padding:1rem 1.6rem;border:1px solid var(--paper);border-radius:999px;text-decoration:none;transition:background .3s,color .3s}
 .cta:hover,.cta:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff}
 .marquee{border-block:1px solid #ffffff33;overflow:hidden;white-space:nowrap;padding:.8rem 0}
 .marquee div{display:inline-block;animation:scroll 26s linear infinite}
@@ -31,17 +31,69 @@ table{width:100%;border-collapse:collapse;font-family:ui-monospace,monospace;fon
 th,td{padding:1rem .6rem;border-bottom:1px solid #ffffff2a;text-align:left}
 tr.hl td{color:var(--cyan)}
 footer{padding:6vh 4vw;border-top:1px solid #ffffff2a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+.predict{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:start}
+@media(max-width:820px){.predict{grid-template-columns:1fr}}
+form.fp{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:560px){form.fp{grid-template-columns:1fr}}
+.fp label{display:block;font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+.fp input,.fp select{width:100%;margin-top:.45rem;padding:.85rem;background:#ffffff10;color:var(--paper);border:1px solid #ffffff38;border-radius:.6rem;font:inherit;font-size:1rem}
+.fp select option{color:#111}
+.fp input[type=range]{padding:0;accent-color:var(--accent)}
+.out{border:1px solid #ffffff38;border-radius:1rem;padding:1.6rem;position:sticky;top:1rem;background:#ffffff08}
+@media(max-width:820px){.out{position:static}}
+.bigprob{font-size:clamp(3.4rem,9vw,5.6rem);line-height:1;color:var(--cyan)}
+.bar{height:.7rem;background:#ffffff22;border-radius:999px;overflow:hidden;margin:1rem 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0}
+.chip{cursor:pointer;background:transparent;color:var(--paper);border:1px solid #ffffff44;border-radius:999px;padding:.6rem 1rem;font:inherit}
+.chip:hover,.chip:focus-visible{border-color:var(--accent);color:#fff;background:#ff4d0033}
+.why li{margin:.45rem 0;line-height:1.45}
+.note{opacity:.78;line-height:1.55;max-width:46rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 </style></head><body>
-<nav class="mono"><span>FIRSTPASS</span><span><a href="#results">Results</a> · <a href="https://github.com/judd69/firstpass">GitHub</a></span></nav>
+<nav class="mono"><span>FIRSTPASS</span><span><a href="#predictor">Predictor</a> · <a href="#results">Results</a> · <a href="https://github.com/judd69/firstpass">GitHub</a></span></nav>
 <header class="hero"><canvas id="sky" aria-hidden="true"></canvas>
 <p class="mono">Open intelligence for Earth's ground stations</p>
 <h1><span class="mask"><span>Predict every</span></span><span class="mask"><span>satellite pass</span></span><span class="mask"><span><em>before it happens.</em></span></span></h1>
 <p class="sub">Thousands of passes are scheduled daily. Many fail — and geometry alone cannot say why. FIRSTPASS learns what decides success, in the open: benchmark, model, RF twin.</p>
-<a class="cta mono" href="https://github.com/judd69/firstpass">Explore the benchmark →</a></header>
+<a class="cta mono" href="#predictor">Try the predictor ↓</a> <a class="cta mono" href="https://github.com/judd69/firstpass">Explore the benchmark →</a></header>
 <div class="marquee mono" aria-hidden="true"><div>SatNOGS · Held-out stations · AUC 0.931 · Zero dependencies · Sionna RF twin next · 6G NTN ·&nbsp;SatNOGS · Held-out stations · AUC 0.931 · Zero dependencies · Sionna RF twin next · 6G NTN ·&nbsp;</div></div>
-<section id="results"><h2>First results, honestly.</h2>
+
+<section id="predictor"><p class="mono">Use it here — no code, no install</p>
+<h2>Will the station hear it?</h2>
+<p class="note">Describe a pass. FIRSTPASS estimates the chance the ground station actually hears the satellite, and shows which factors pushed the estimate up or down. Try a real sample pass first:</p>
+<div class="chips" role="group" aria-label="Sample real passes">
+<button type="button" class="chip" data-sample="good">✓ Real pass that succeeded</button>
+<button type="button" class="chip" data-sample="bad">✗ Real pass that failed</button>
+<button type="button" class="chip" data-sample="highbad">89° overhead — still failed</button>
+<button type="button" class="chip" data-sample="lowgood">Only 7° high — still heard</button>
+</div>
+<div class="predict">
+<form class="fp" id="fp-form" aria-label="Pass predictor">
+<div><label for="alt">Max altitude (°) <output id="alt-out">45</output></label>
+<input id="alt" type="range" min="5" max="90" step="1" value="45"></div>
+<div><label for="dur">Pass duration (minutes)</label><input id="dur" type="number" min="1" max="30" step="0.1" value="6"></div>
+<div><label for="sweep">Azimuth sweep (°)</label><input id="sweep" type="number" min="0" max="180" step="1" value="120"></div>
+<div><label for="mode">Signal mode</label><select id="mode">
+<option>FSK</option><option>GMSK</option><option selected>GFSK</option><option>CW</option><option>FM</option><option>BPSK</option><option>FSK AX.100 Mode 5</option><option>LoRa</option><option value="other">Other / unknown</option></select></div>
+<div><label for="freq">Frequency (MHz)</label><input id="freq" type="number" min="100" max="6000" step="0.01" value="437"></div>
+<div><label for="baud">Baud rate (0 = unknown)</label><input id="baud" type="number" min="0" max="500000" step="1" value="9600"></div>
+<div><label for="lat">Station latitude</label><input id="lat" type="number" min="-90" max="90" step="0.01" value="19.08"></div>
+<div><label for="lng">Station longitude</label><input id="lng" type="number" min="-180" max="180" step="0.01" value="72.88"></div>
+<div><label for="salt">Station altitude (m)</label><input id="salt" type="number" min="0" max="4000" step="1" value="14"></div>
+</form>
+<div class="out" aria-live="polite">
+<p class="mono">Chance station hears it</p>
+<div class="bigprob" id="prob">—</div>
+<div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+<p id="verdict" style="font-size:1.15rem;line-height:1.5"></p>
+<p class="mono" style="margin-top:1.2rem">Why — strongest factors</p>
+<ul class="why" id="why"></ul>
+<p class="note" style="margin-top:1rem;font-size:.92rem">Demo model running entirely in your browser: the same logistic-regression weights trained on 839 SatNOGS passes, with time-of-day features removed (they may reflect snapshot sampling, not physics). Held-out-station AUC 0.857. The full benchmark model scores 0.931 — see caveats below. An estimate, not a promise.</p>
+</div></div></section>
+<section id="results"><h2>Leaderboard — first results, honestly.</h2>
 <div class="grid">
 <div class="card"><div class="num">999</div><p>Labelled SatNOGS passes in benchmark v0.1 (balanced good/bad).</p></div>
 <div class="card"><div class="num">22</div><p>Held-out ground stations the model never saw in training.</p></div>
@@ -51,8 +103,9 @@ footer{padding:6vh 4vw;border-top:1px solid #ffffff2a;display:flex;justify-conte
 <table aria-label="Benchmark results"><tr><th>Model</th><th>AUC</th><th>Accuracy</th><th>Log loss</th></tr>
 <tr><td>Geometry baseline</td><td>0.353</td><td>0.419</td><td>0.730</td></tr>
 <tr class="hl"><td>FIRSTPASS ML</td><td>0.931</td><td>0.863</td><td>0.316</td></tr>
+<tr><td>Website demo model (no time-of-day)</td><td>0.857</td><td>0.788</td><td>0.474</td></tr>
 <tr><td>Ablation: no station location</td><td>0.892</td><td>0.863</td><td>0.363</td></tr></table>
-<p style="margin-top:1.2rem;opacity:.8;max-width:44rem;line-height:1.55">Caveats: balanced fetch (not the network base rate), one recent snapshot, high station concentration. Early signal, published with its limits — that is the point of a benchmark.</p></section>
+<p style="margin-top:1.2rem;opacity:.8;max-width:44rem;line-height:1.55">Caveats: balanced fetch (not the network base rate), one recent snapshot, high station concentration, and time-of-day features in the full model may partly reflect snapshot sampling — which is why the website demo excludes them and scores 0.857. Early signal, published with its limits — that is the point of a benchmark.</p></section>
 <section><h2>The road ahead</h2><div class="grid">
 <div class="card"><p class="mono">01</p><p>Versioned dataset + DOI, leaderboard entries by pull request.</p></div>
 <div class="card"><p class="mono">02</p><p>Sionna RF twin: ray-traced horizons explaining failures ML cannot.</p></div>
@@ -80,4 +133,49 @@ requestAnimationFrame(draw)}
 new IntersectionObserver(e=>run=e[0].isIntersecting).observe(c);
 document.addEventListener('visibilitychange',()=>run=!document.hidden);
 draw();
-</script></body></html>
+</script>
+<script>
+// FIRSTPASS website demo model: exact exported weights (results/web-model.json),
+// hour features excluded. Runs fully client-side; native cursor untouched.
+const FP={mean:[51.76877234106127,5.738041319030591,125.8138646037959,42.640296053842675,-0.040686331382598986,172.7222884386174,2.611881958585564,3.1433668958940815,0.1907032181168057,0.16448152562574495,0.1537544696066746,0.10965435041716329,0.06793802145411204,0.058402860548271755,0.057210965435041714,0.052443384982121574],
+std:[22.468042564546703,2.8630944177981483,40.33174947102092,21.598742000117472,65.50304671962189,418.54231447086636,0.09057348566369669,1.5661873336778238,0.3928555723375955,0.3707119546947095,0.36071322776222775,0.31245843539861945,0.25163951735570594,0.23450365973274465,0.23224528169379927,0.2229194391562534],
+w:[0.027983445231867486,0.328868510038145,-0.019959649542433015,0.10619106553896733,0.20455689145615166,0.5327811809183013,-0.19885280601688926,0.5844419598021958,-0.2570771774775505,-0.17093296146891787,0.19943479747180487,-0.09165454452681182,-0.14069476241690795,0.07027522155660651,0.03870997138823824,-0.9406384061282517],
+b:-0.06503774868506224,modes:["FSK","GMSK","GFSK","CW","FM","BPSK","FSK AX.100 Mode 5","LoRa"],
+labels:["max altitude","pass duration","azimuth sweep","station latitude","station longitude","station altitude","frequency","baud rate"]};
+const $=id=>document.getElementById(id);
+const SAMPLES={
+good:{alt:70,dur:3,sweep:63.2,lat:40.44,lng:-3.8,salt:700,freq:436.77,baud:9600,mode:"GFSK",note:"Real SatNOGS pass (EC4K) — it succeeded."},
+bad:{alt:52,dur:3,sweep:62.5,lat:51.72,lng:5.03,salt:5,freq:435.8,baud:12,mode:"CW",note:"Real SatNOGS pass (PE0SAT-12) — it failed."},
+highbad:{alt:89.2,dur:6.8,sweep:179.3,lat:42.38,lng:-71.66,salt:125,freq:437.3,baud:21,mode:"CW",note:"Real pass almost directly overhead (berlin_ma_sat) — still failed. Geometry is not destiny."},
+lowgood:{alt:7.1,dur:7.42,sweep:93.1,lat:33.9,lng:130.84,salt:10,freq:436.92,baud:9600,mode:"GFSK",note:"Real pass barely above the horizon (JF6FYI, Japan) — heard anyway."}};
+let sampleNote="";
+function predict(){
+ const v=id=>parseFloat($(id).value)||0;
+ $("alt-out").textContent=$("alt").value;
+ const freq=v("freq"),baud=v("baud");
+ const x=[v("alt"),v("dur"),v("sweep"),v("lat"),v("lng"),v("salt"),
+   freq>0?Math.log10(freq):0, baud>0?Math.log10(baud):0,
+   ...FP.modes.map(m=>$("mode").value===m?1:0)];
+ const contrib=x.map((xi,j)=>FP.w[j]*(xi-FP.mean[j])/FP.std[j]);
+ const z=FP.b+contrib.reduce((a,c)=>a+c,0);
+ const p=1/(1+Math.exp(-Math.max(-35,Math.min(35,z))));
+ $("prob").textContent=Math.round(p*100)+"%";
+ $("barfill").style.width=(p*100)+"%";
+ $("verdict").textContent=(p>=0.65?"Likely heard — schedule this pass.":p>=0.4?"Borderline — worth trying if the station is free.":"Likely missed — another station or pass may serve better.")+(sampleNote?" "+sampleNote:"");
+ const named=contrib.slice(0,8).map((c,j)=>({c,label:FP.labels[j]}));
+ const mi=FP.modes.indexOf($("mode").value);
+ if(mi>=0)named.push({c:contrib[8+mi],label:$("mode").value+" mode"});
+ named.sort((a,b)=>Math.abs(b.c)-Math.abs(a.c));
+ $("why").innerHTML=named.slice(0,4).map(n=>
+  `<li>${n.c>=0?"▲":"▼"} <strong>${n.label}</strong> pushes the estimate ${n.c>=0?"up":"down"} (${n.c>=0?"+":""}${n.c.toFixed(2)})</li>`).join("");
+}
+$("fp-form").addEventListener("input",()=>{sampleNote="";predict()});
+document.querySelectorAll("[data-sample]").forEach(btn=>btn.addEventListener("click",()=>{
+ const s=SAMPLES[btn.dataset.sample];
+ for(const k of["alt","dur","sweep","lat","lng","salt","freq","baud","mode"])$(k).value=s[k];
+ sampleNote=s.note;predict();
+ document.getElementById("predictor").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}));
+predict();
+</script>
+</body></html>
