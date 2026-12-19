@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use FIRSTPASS, please cite it as below."
+title: "FIRSTPASS: Open pass-success intelligence for Earth ground stations"
+type: software
+version: 0.1.0
+date-released: 2026-12-20
+authors:
+  - family-names: Davies
+    given-names: Jude
+repository-code: "https://github.com/judd69/firstpass"
+license: MIT
+keywords: [satellite, ground-station, SatNOGS, machine-learning, benchmark, 6G-NTN]

@@ -1,0 +1,42 @@
+{
+  "dataset_rows": 999,
+  "train_rows": 839,
+  "test_rows": 160,
+  "train_stations": 69,
+  "held_out_stations": 22,
+  "geometry_baseline_max_altitude_only": {
+    "n": 160,
+    "positive_rate": 0.5,
+    "accuracy": 0.4188,
+    "auc": 0.3531,
+    "log_loss": 0.7297,
+    "brier": 0.2681
+  },
+  "firstpass_ml": {
+    "n": 160,
+    "positive_rate": 0.5,
+    "accuracy": 0.8625,
+    "auc": 0.9314,
+    "log_loss": 0.3162,
+    "brier": 0.1033
+  },
+  "ablation_no_station_location": {
+    "n": 160,
+    "positive_rate": 0.5,
+    "accuracy": 0.8625,
+    "auc": 0.8917,
+    "log_loss": 0.3629,
+    "brier": 0.1135
+  },
+  "modes_one_hot": [
+    "FSK",
+    "GMSK",
+    "GFSK",
+    "CW",
+    "FM",
+    "BPSK",
+    "FSK AX.100 Mode 5",
+    "LoRa"
+  ],
+  "note": "Held-out-station split (seed 42). Balanced good/bad fetch; positive_rate is not the network base rate."
+}

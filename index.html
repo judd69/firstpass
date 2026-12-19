@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIRSTPASS — Predict every satellite pass</title>
+<meta name="description" content="Open pass-success intelligence for Earth ground stations. Benchmark, model and RF twin.">
+<style>
+:root{--ink:#0a0e1a;--paper:#eef0e6;--accent:#ff4d00;--cyan:#35e0ff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+a{color:inherit} .mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
+nav{display:flex;justify-content:space-between;padding:1.2rem 4vw;position:relative;z-index:3}
+nav a{text-decoration:none;border-bottom:1px solid transparent}nav a:hover{border-color:var(--accent)}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:4vw;position:relative}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
+.hero>*{position:relative;z-index:2}
+h1{font-size:clamp(3.2rem,11vw,10rem);line-height:.92;font-weight:400;letter-spacing:-.02em}
+h1 em{color:var(--accent);font-style:italic}
+.mask{display:block;overflow:hidden}.mask span{display:block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.mask:nth-child(2) span{animation-delay:.12s}.mask:nth-child(3) span{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+.sub{max-width:34rem;font-size:1.15rem;line-height:1.55;margin-top:2rem}
+.cta{display:inline-block;margin-top:2.2rem;padding:1rem 1.6rem;border:1px solid var(--paper);border-radius:999px;text-decoration:none;transition:background .3s,color .3s}
+.cta:hover,.cta:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff}
+.marquee{border-block:1px solid #ffffff33;overflow:hidden;white-space:nowrap;padding:.8rem 0}
+.marquee div{display:inline-block;animation:scroll 26s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:8vh 4vw}h2{font-size:clamp(2rem,5vw,4rem);font-weight:400;margin-bottom:2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:#ffffff2a;border:1px solid #ffffff2a}
+.card{background:var(--ink);padding:2rem}.num{font-size:3.4rem;color:var(--cyan)}
+.card p{line-height:1.5;opacity:.85;margin-top:.6rem}
+table{width:100%;border-collapse:collapse;font-family:ui-monospace,monospace;font-size:.95rem}
+th,td{padding:1rem .6rem;border-bottom:1px solid #ffffff2a;text-align:left}
+tr.hl td{color:var(--cyan)}
+footer{padding:6vh 4vw;border-top:1px solid #ffffff2a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+</style></head><body>
+<nav class="mono"><span>FIRSTPASS</span><span><a href="#results">Results</a> · <a href="https://github.com/judd69/firstpass">GitHub</a></span></nav>
+<header class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+<p class="mono">Open intelligence for Earth's ground stations</p>
+<h1><span class="mask"><span>Predict every</span></span><span class="mask"><span>satellite pass</span></span><span class="mask"><span><em>before it happens.</em></span></span></h1>
+<p class="sub">Thousands of passes are scheduled daily. Many fail — and geometry alone cannot say why. FIRSTPASS learns what decides success, in the open: benchmark, model, RF twin.</p>
+<a class="cta mono" href="https://github.com/judd69/firstpass">Explore the benchmark →</a></header>
+<div class="marquee mono" aria-hidden="true"><div>SatNOGS · Held-out stations · AUC 0.931 · Zero dependencies · Sionna RF twin next · 6G NTN ·&nbsp;SatNOGS · Held-out stations · AUC 0.931 · Zero dependencies · Sionna RF twin next · 6G NTN ·&nbsp;</div></div>
+<section id="results"><h2>First results, honestly.</h2>
+<div class="grid">
+<div class="card"><div class="num">999</div><p>Labelled SatNOGS passes in benchmark v0.1 (balanced good/bad).</p></div>
+<div class="card"><div class="num">22</div><p>Held-out ground stations the model never saw in training.</p></div>
+<div class="card"><div class="num">0.931</div><p>AUC on held-out stations, vs 0.353 for max-altitude geometry alone.</p></div>
+<div class="card"><div class="num">0</div><p>Runtime dependencies. Pure Python, one command to reproduce.</p></div>
+</div>
+<table aria-label="Benchmark results"><tr><th>Model</th><th>AUC</th><th>Accuracy</th><th>Log loss</th></tr>
+<tr><td>Geometry baseline</td><td>0.353</td><td>0.419</td><td>0.730</td></tr>
+<tr class="hl"><td>FIRSTPASS ML</td><td>0.931</td><td>0.863</td><td>0.316</td></tr>
+<tr><td>Ablation: no station location</td><td>0.892</td><td>0.863</td><td>0.363</td></tr></table>
+<p style="margin-top:1.2rem;opacity:.8;max-width:44rem;line-height:1.55">Caveats: balanced fetch (not the network base rate), one recent snapshot, high station concentration. Early signal, published with its limits — that is the point of a benchmark.</p></section>
+<section><h2>The road ahead</h2><div class="grid">
+<div class="card"><p class="mono">01</p><p>Versioned dataset + DOI, leaderboard entries by pull request.</p></div>
+<div class="card"><p class="mono">02</p><p>Sionna RF twin: ray-traced horizons explaining failures ML cannot.</p></div>
+<div class="card"><p class="mono">03</p><p>SatNOGS 2.0 scheduling RFC, upstream while the design is open.</p></div>
+<div class="card"><p class="mono">04</p><p>The scheduling brain for 6G non-terrestrial networks.</p></div>
+</div></section>
+<footer class="mono"><span>FIRSTPASS © 2026 Jude Davies · MIT</span><span>Data: SatNOGS Network</span></footer>
+<script>
+// Orbit canvas: one rAF loop, pauses off-screen/hidden, native cursor untouched.
+const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,t=0,run=true;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}
+size();addEventListener('resize',size);
+const stars=Array.from({length:140},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.3}));
+function draw(){if(run&&!reduced){t+=.0022;x.clearRect(0,0,W,H);
+x.fillStyle='rgba(238,240,230,.7)';stars.forEach(s=>{x.beginPath();x.arc(s.x*W,s.y*H,s.r*devicePixelRatio,0,7);x.fill()});
+const cx=W*.72,cy=H*.42,R=Math.min(W,H)*.34;
+x.strokeStyle='rgba(53,224,255,.35)';x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+x.strokeStyle='rgba(255,77,0,.5)';x.beginPath();x.ellipse(cx,cy,R*1.25,R*.45,-.5,0,7);x.stroke();
+const px=cx+Math.cos(t*3)*R,py=cy+Math.sin(t*3)*R;
+x.fillStyle='#ff4d00';x.beginPath();x.arc(px,py,5*devicePixelRatio,0,7);x.fill();
+x.strokeStyle='rgba(255,77,0,.6)';x.beginPath();x.moveTo(px,py);x.lineTo(W*.18,H*.88);x.stroke();
+x.fillStyle='#35e0ff';x.beginPath();x.arc(W*.18,H*.88,4*devicePixelRatio,0,7);x.fill();}
+requestAnimationFrame(draw)}
+new IntersectionObserver(e=>run=e[0].isIntersecting).observe(c);
+document.addEventListener('visibilitychange',()=>run=!document.hidden);
+draw();
+</script></body></html>
