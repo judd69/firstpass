@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Satellite Passes Overhead. Will Anyone Actually Hear It?</title><meta name="author" content="Jude Davies"><link rel="canonical" href="https://judd69.github.io/firstpass/blog/firstpass.html"></head><body><article><h1>A Satellite Passes Overhead. Will Anyone Actually Hear It?</h1>
+<h3>I&#x27;m building FIRSTPASS — an open intelligence layer for Earth&#x27;s ground stations.</h3>
+<p><em>By Jude Davies</em></p>
+<p>Every day, satellites pass over ground stations all over the world. Each pass is a short window: a few minutes where a station on Earth can listen, receive data, and talk back.</p>
+<p>Some of those windows work. Some fail.</p>
+<p>And here&#x27;s the part that surprised me: failure isn&#x27;t just about geometry. A satellite passing high overhead should be easier to hear than one skimming the horizon — but when I checked live data from the SatNOGS open ground-station network on 19 December, the failed passes in my small sample actually had a <em>higher</em> median maximum altitude than the successful ones: 64.1 degrees versus 41.8 degrees.</p>
+<p>Small sample, direction only. But it kills the obvious answer. If altitude alone doesn&#x27;t decide success, something else does — the station, its horizon, its equipment, the transmitter, the frequency, local conditions. That &quot;something else&quot; is learnable.</p>
+<p>That&#x27;s why I&#x27;m building FIRSTPASS.</p>
+<h2>The idea in one line</h2>
+<p><strong>Predict every satellite pass before it happens, explain why it will fail, and schedule the network that never sleeps.</strong></p>
+<p>FIRSTPASS is an open intelligence layer for Earth&#x27;s ground stations. Long term, I want it to become the scheduling brain for ground-station networks and 6G non-terrestrial networks. That&#x27;s the vision. I&#x27;m not going to pretend it&#x27;s already there.</p>
+<h2>Why now</h2>
+<p>SatNOGS 2.0 was announced on 19 December 2026, with a new scheduling architecture that the community is explicitly invited to challenge and shape. Building scheduling intelligence while those decisions are still open is exactly the right moment to contribute — not after everything is settled.</p>
+<p>The data foundation is real, too. The SatNOGS Network API returns current, labelled pass outcomes — good and bad — with the geometry, station location, transmitter mode and frequency, and orbital elements a model needs. No permission or procurement stands between a student in Mumbai and this dataset. That matters to me: the work can start now, in the open.</p>
+<p>I also have access to NVIDIA&#x27;s 6G Developer Program and Sionna, its ray-tracing library for wireless channels. That gives FIRSTPASS a differentiator most pass-prediction attempts don&#x27;t have: a physics-based RF twin of a real station&#x27;s horizon, to explain failures that machine learning alone can only guess at.</p>
+<h2>What I&#x27;m building, in order</h2>
+<p><strong>An open benchmark dataset.</strong> A versioned, derived dataset of satellite passes — geometry, transmitter, station history, frequency, local time, outcome — with a data dictionary and a citable DOI. Benchmarks are the artefacts other researchers have to cite. I want FIRSTPASS to earn its credibility that way: in public, with numbers anyone can check.</p>
+<p><strong>A baseline, a model, and a leaderboard.</strong> A geometry-only baseline against a machine-learning model, scored on held-out <em>stations</em> — not just held-out passes — so the model has to generalise to places it has never seen. A public leaderboard, so anyone can beat my numbers.</p>
+<p><strong>Citable software.</strong> An open GitHub repository with a one-command demo and proper citation metadata, built to be used and referenced, not just starred.</p>
+<p><strong>A Sionna RF twin.</strong> Ray-traced horizon modelling of a real station, to explain <em>why</em> a pass failed — the building in the way, the terrain, the obstruction geometry can&#x27;t see.</p>
+<p><strong>An upstream contribution.</strong> An RFC into SatNOGS 2.0&#x27;s scheduling design while it&#x27;s still open, so this work feeds back into the network it learns from.</p>
+<h2>Where it stands, honestly</h2>
+<p>This is day one. The repository is created, the build charter is written, and the data foundation is verified live. There are no model results yet, no accuracy claims, no users to boast about — and I won&#x27;t invent any. The first sample I checked was 25 successful and 25 failed passes. That&#x27;s a signal, not a result.</p>
+<p>What I can commit to is the outcome that doesn&#x27;t depend on anyone&#x27;s permission: a public benchmark, a citable artefact, and honest numbers — including the numbers that disappoint me. If the model doesn&#x27;t beat the geometry baseline on held-out stations, you&#x27;ll read that here too.</p>
+<h2>Why this matters to me</h2>
+<p>I led software for Team Mushak at NASA&#x27;s Human Exploration Rover Challenge, where we placed 7th globally. Space engineering taught me that the hard problems are rarely the glamorous ones. They&#x27;re the windows, the links, the schedules — the quiet infrastructure that decides whether the mission hears anything at all.</p>
+<p>Earth is building a sky full of satellites and a ground full of stations. Someone has to build the intelligence that connects them well. I&#x27;m a student in Mumbai, and I&#x27;m starting now — in the open, where the work can be checked.</p>
+<p>Follow along. The benchmark will speak for itself.</p>
+<hr>
+<p><strong>Tags:</strong> Artificial Intelligence, Machine Learning, Space, Satellites, Open Source, Engineering, Student Builders</p></article></body></html>
